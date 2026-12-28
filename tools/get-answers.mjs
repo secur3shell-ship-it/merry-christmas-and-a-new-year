@@ -1,13 +1,12 @@
 // Copy the online answers to answers-online.json:
-//   npx vercel env pull .env.local
+//   npm install
+//   put DATABASE_URL=... in .env.local (Neon's page, Connect button; git ignores this file)
 //   node --env-file=.env.local tools/get-answers.mjs
 import { writeFile } from 'node:fs/promises';
+import { neon } from '@neondatabase/serverless';
 
-const { KV_REST_API_URL: url, KV_REST_API_TOKEN: token } = process.env;
-if (!url || !token) { console.error('Missing store details. Run: npx vercel env pull .env.local'); process.exit(1); }
-const r = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: '["HVALS","answers"]' });
-const d = await r.json();
-if (!r.ok || d.error) { console.error('The store said:', d.error || r.status); process.exit(1); }
-const all = d.result.map(x => JSON.parse(x)).sort((a, b) => a.at.localeCompare(b.at));
+if (!process.env.DATABASE_URL) { console.error('Missing DATABASE_URL. Copy it from Neon into .env.local'); process.exit(1); }
+const sql = neon(process.env.DATABASE_URL);
+const all = await sql`SELECT id, at, answers, wish FROM answers ORDER BY at`;
 await writeFile(process.env.ANSWERS_FILE || new URL('../answers-online.json', import.meta.url), JSON.stringify(all, null, 2) + '\n');
 console.log(`${all.length} saved to answers-online.json`);

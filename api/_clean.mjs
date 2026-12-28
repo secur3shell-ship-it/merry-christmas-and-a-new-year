@@ -4,7 +4,7 @@ const text = (v, max) => typeof v === 'string' ? v.trim().slice(0, max) : '';
 export function clean(raw) {
   let d;
   try { d = JSON.parse(raw); } catch { return null; }
-  if (!d || typeof d !== 'object' || !/^[a-z0-9]{8,40}$/.test(d.id)) return null;
+  if (!d || typeof d !== 'object' || typeof d.id !== 'string' || !/^[a-z0-9]{8,40}$/.test(d.id)) return null;
   return {
     id: d.id,
     at: new Date().toISOString(),
