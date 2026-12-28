@@ -1,0 +1,44 @@
+/* Anek is by Ek Type in Mumbai. Playwrite India follows the handwriting taught in Indian schools. */
+@font-face{font-family:"Anek Latin";src:url(vendor/anek-latin.woff2) format("woff2");font-weight:100 800;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Playwrite IN";src:url(vendor/playwrite-in.woff2) format("woff2");font-weight:100 400;font-display:swap}
+:root{--night:#071824;--morning:#eaf2ee;--ink:#0f3b34;--sun:#ffb81c;--cosmos:#b3215c;--leaf:#cfe3d6}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--morning);font:500 1.1875rem/1.5 "Anek Latin",system-ui,sans-serif}
+[hidden]{display:none!important}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;cursor:none;touch-action:none}
+.show-cursor #scene{cursor:default}
+#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;background:var(--night);font-size:1.5rem;z-index:3}
+#stage{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:6.5vh 2rem 0;text-align:center}
+#say{font-size:clamp(1.4rem,2vw,1.9rem);font-weight:600;line-height:1.3;text-wrap:balance;min-height:1.3em;opacity:0}
+#say.big{font-size:clamp(2.6rem,5.4vw,5rem);font-weight:800;font-stretch:88%;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+#go{pointer-events:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cosmos);outline-offset:3px}
+.main{background:var(--sun);color:#2b1a00;font-weight:700;font-size:1.1875rem;line-height:1.2;padding:1rem 1.75rem .9rem;transition:background .2s,transform .2s}
+.main:hover{background:#ffcb52;transform:translateY(-2px)}.main:active{transform:translateY(1px)}
+
+#card{position:fixed;inset:0 0 0 auto;width:50vw;overflow-y:auto;background:var(--morning);color:var(--ink);scrollbar-color:var(--ink) transparent}
+.no-garden #card{width:100%}
+#bar{position:sticky;top:0;z-index:1;height:4.75rem;padding:.75rem 1.5rem;background:var(--morning)}
+#back{display:inline-flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:0 1.25rem 0 1rem;background:var(--leaf);font-weight:700;transition:background .2s}
+#back:hover{background:var(--sun)}#back span{line-height:1;padding-top:.15em}
+#page{min-height:calc(100% - 4.75rem);max-width:44rem;margin:auto;padding:1rem clamp(2rem,5vw,5rem) 5.75rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.1rem}
+h1,h2{line-height:1.05;letter-spacing:-.015em;outline:none}
+h1{font-size:clamp(2.75rem,4.6vw,4.25rem);font-weight:800;font-stretch:90%}
+h2{font-size:1.625rem;font-weight:700;margin-top:1.75rem}
+.letter{font:400 1.0625rem/2.15 "Playwrite IN",cursive;word-spacing:.32em;display:grid;gap:.9rem}
+.next{margin-top:1.5rem;display:grid;gap:1.25rem;justify-items:start}
+.ask{font-size:clamp(2.25rem,4vw,3.75rem);font-weight:800;font-stretch:90%;margin-top:.25rem;text-wrap:balance}
+.beds{display:flex;gap:.5rem}
+.beds i{width:.85rem;height:.85rem;border-radius:50%;background:var(--leaf);transition:background .3s}.beds .done{background:var(--sun)}.beds .now{background:var(--ink)}
+.choices{width:100%;display:grid;gap:.75rem;margin-top:1rem}
+.choices button{background:var(--leaf);padding:1.25rem 1.5rem 1.1rem;text-align:left;font-size:1.5rem;font-weight:700;line-height:1.2;transition:background .2s,padding .25s}
+.choices button:hover,.choices button:focus-visible{background:var(--sun);padding-left:2.1rem}.choices button[aria-pressed=true]{background:var(--sun)}
+input,textarea{display:block;width:100%;margin-top:1rem;padding:1.1rem 1.25rem 1rem;font:600 1.375rem/1.3 "Anek Latin",sans-serif;color:var(--ink);background:#fff;border:0;border-radius:0}
+textarea{height:9.5rem;resize:vertical}
+input::placeholder,textarea::placeholder{color:#5d7a73}
+.foot{width:100%;display:flex;justify-content:flex-end;margin-top:.75rem}
+.plain{font-weight:600;padding:.5rem 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}.plain:hover{color:var(--cosmos)}
+.picture{width:100%;height:auto;display:block}
+@media (max-width:1000px){#card{width:58vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
